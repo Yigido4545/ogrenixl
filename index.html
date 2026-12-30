@@ -1603,5 +1603,12 @@ const t14=tab;tab=t=>{t14(t);if(t==="game")board()};board();
 })();
 </script>
 <script>document.documentElement.classList.add("ready")</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+  </script>
 </body>
 </html>

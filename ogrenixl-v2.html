@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#facc15">
+<title>OGRENİXL – Öğren, Geliş, Başar!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23facc15'/><text x='50' y='67' font-family='Arial,sans-serif' font-size='48' font-weight='900' text-anchor='middle' fill='%23111'>ÖX</text></svg>">
+<style>
+:root {
+  --bg: #0d0d0d;
+  --card: #171717;
+  --card2: #222222;
+  --line: #333333;
+  --ink: #f4f4f4;
+  --mut: #a3a3a3;
+  --y: #facc15;
+  --ok: #22c55e;
+  --no: #ef4444;
+}
+html[data-light] {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --card2: #f1f5f9;
+  --line: #cbd5e1;
+  --ink: #0f172a;
+  --mut: #475569;
+  --y: #eab308;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  padding-bottom: 50px;
+}
+header {
+  background: #000;
+  color: #fff;
+  border-bottom: 2px solid var(--y);
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+html[data-light] header { background: #111827; }
+.in { max-width: 960px; margin: auto; }
+.top { display: flex; align-items: center; gap: 10px; }
+.logo {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--y); color: #111;
+  font-weight: 900; font-size: 18px;
+  display: grid; place-items: center;
+}
+.brand { font-size: 22px; font-weight: 800; }
+.brand span { color: var(--y); }
+.top-actions { margin-left: auto; display: flex; gap: 6px; }
+nav {
+  display: flex; gap: 6px; overflow-x: auto;
+  margin-top: 10px; padding-bottom: 2px; scrollbar-width: none;
+}
+nav button {
+  white-space: nowrap; flex: none;
+  background: #1f1f1f; border: 1px solid #333; color: #e5e5e5;
+  font: 600 13px inherit; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+}
+nav button.on { background: var(--y); color: #111; border-color: var(--y); font-weight: 800; }
+main { max-width: 960px; margin: auto; padding: 16px; }
+section { display: none; }
+section.on { display: block; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 18px; margin-bottom: 14px;
+}
+.card h2, .card h3 { margin: 0 0 12px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.f { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input, select, textarea {
+  background: var(--card2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; font: inherit; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--y); }
+textarea { width: 100%; min-height: 90px; resize: vertical; }
+.btn {
+  background: var(--y); color: #111; border: 0;
+  border-radius: 10px; padding: 10px 15px;
+  font: 700 14px inherit; cursor: pointer;
+}
+.btn.o { background: var(--card2); color: var(--ink); border: 1px solid var(--line); }
+.btn.ok { background: var(--ok); color: #fff; }
+.btn.sm { padding: 6px 10px; font-size: 12px; }
+.ib {
+  background: var(--card2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; width: 34px; height: 34px; cursor: pointer;
+  display: inline-grid; place-items: center;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--card2); border: 1px solid var(--line);
+  color: var(--ink); padding: 6px 12px; border-radius: 99px;
+  font-size: 13px; cursor: pointer;
+}
+.chip.on { background: var(--y); color: #111; border-color: var(--y); font-weight: 700; }
+.tag {
+  display: inline-block; padding: 3px 9px; border-radius: 99px;
+  font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px;
+}
+.tag.sinav { background: #ef4444; }
+.tag.ozet { background: #3b82f6; }
+.tag.odev { background: #a855f7; }
+.tag.genel { background: #64748b; }
+.nbi {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.nbi:last-child { border-bottom: 0; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media(max-width:520px){ .opts { grid-template-columns: 1fr; } }
+.opt {
+  background: var(--card2); color: var(--ink); border: 2px solid var(--line);
+  border-radius: 12px; padding: 14px; font: 600 15px inherit; cursor: pointer; text-align: left;
+}
+.opt.ok { background: rgba(34,197,94,.2); border-color: var(--ok); }
+.opt.no { background: rgba(239,68,68,.2); border-color: var(--no); }
+.pomo-time { font-size: 56px; font-weight: 900; text-align: center; margin: 10px 0; color: var(--y); font-variant-numeric: tabular-nums; }
+.chart { display: flex; align-items: flex-end; gap: 10px; height: 140px; padding: 14px 6px 6px; border-bottom: 1px solid var(--line); }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+.bar-fill { width: 100%; max-width: 36px; background: var(--y); border-radius: 6px 6px 0 0; min-height: 4px; }
+.bar-lbl { font-size: 11px; color: var(--mut); margin-top: 6px; }
+.bar-val { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+#toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: var(--y); color: #111; font-weight: 700; padding: 10px 18px;
+  border-radius: 99px; z-index: 999; display: none;
+}
+@media print {
+  header, nav, .no-print, #toast { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  section { display: none !important; }
+  section.print-target { display: block !important; }
+  .card { border: 1px solid #ccc; background: #fff !important; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <div class="top">
+      <div class="logo">ÖX</div>
+      <div class="brand">OGRENİ<span>XL</span></div>
+      <div class="top-actions">
+        <button class="ib" id="btnTheme" title="Tema Değiştir">🌓</button>
+      </div>
+    </div>
+    <nav id="tabs">
+      <button data-t="nb" class="on">📒 Defter</button>
+      <button data-t="err">⚠️ Hata Defteri</button>
+      <button data-t="quiz">🧠 Sınav & Hızlı Test</button>
+      <button data-t="notes">📚 Ders Notları</button>
+      <button data-t="pomo">⏱️ Pomodoro</button>
+      <button data-t="stats">📊 İlerleme</button>
+      <button data-t="sync">🔗 Paylaş / Yedek</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ANA EKRAN: DEFTER -->
+  <section id="nb" class="on">
+    <div class="card no-print">
+      <div class="row">
+        <h2>📒 Kelime Defterim (<span id="nbCount">0</span>)</h2>
+        <button class="btn o sm" onclick="printSection('nb')">🖨️ PDF / A4 Yazdır</button>
+      </div>
+      <form class="f" id="nbForm" style="margin-top:10px">
+        <input id="nw" placeholder="Kelime" required style="flex:1;min-width:120px">
+        <input id="ns" placeholder="Türkçe Anlamı" required style="flex:1;min-width:120px">
+        <input id="nl" placeholder="Dil (İng/Alm)" value="İngilizce" style="width:110px">
+        <input id="ne" placeholder="Örnek Cümle (opsiyonel)" style="flex:1.5;min-width:180px">
+        <button class="btn">+ Ekle</button>
+      </form>
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer;font-weight:700;color:var(--y)">📥 Toplu Kelime İçe Aktar (CSV / Yapıştır)</summary>
+        <p style="font-size:13px;color:var(--mut)">Her satıra <code>kelime - anlam</code> veya <code>kelime, anlam</code> yaz:</p>
+        <textarea id="bulkInput" placeholder="apple - elma&#10;book - kitap"></textarea>
+        <div class="f" style="margin-top:8px">
+          <input type="file" id="csvFile" accept=".csv,.txt" style="max-width:220px">
+          <button class="btn" id="btnBulkAdd">Toplu Ekle</button>
+        </div>
+      </details>
+    </div>
+    <div class="card">
+      <div class="f no-print" style="margin-bottom:10px">
+        <input id="nbFilter" type="search" placeholder="Defterde ara..." style="flex:1">
+      </div>
+      <div id="nbList"></div>
+    </div>
+  </section>
+
+  <!-- HATA DEFTERİ -->
+  <section id="err">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h2>⚠️ Hata Defteri (<span id="errCount">0</span>)</h2>
+          <small style="color:var(--mut)">Sınavda yanlış yaptığın kelimeler burada toplanır.</small>
+        </div>
+        <div class="f">
+          <button class="btn" id="btnRetryErr">🔁 Hatalardan Sınav</button>
+          <button class="btn o sm" id="btnClearErr">Temizle</button>
+        </div>
+      </div>
+      <div id="errList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- SINAV & HIZLI TEST -->
+  <section id="quiz">
+    <div class="card" id="quizHome">
+      <h2>🧠 Sınav & Tekrar</h2>
+      <div class="grid">
+        <div class="card" style="margin:0;background:var(--card2)">
+          <h3>📝 Anlam Testi</h3>
+          <p style="font-size:13px;color:var(--mut)">Defterindeki kelimelerden çoktan seçmeli test.</p>
+          <button class="btn" onclick="startQuiz('meaning')">Başlat</button>
+        </div>
+        <div class="card" style="margin:0;background:var(--card2)">
+          <h3>⚡ 60 Sn Hızlı Test</h3>
+          <p style="font-size:13px;color:var(--mut)">Rekorun: <b id="speedRecord">0</b> doğru.</p>
+          <button class="btn" onclick="startQuiz('speed')">60 Sn Başlat</button>
+        </div>
+        <div class="card" style="margin:0;background:var(--card2)">
+          <h3>✍️ Cümle Tamamlama</h3>
+          <p style="font-size:13px;color:var(--mut)">Örnek cümledeki boşluğu doldur.</p>
+          <button class="btn" onclick="startQuiz('cloze')">Başlat</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="quizPlay" style="display:none"></div>
+  </section>
+
+  <!-- DERS NOTLARI -->
+  <section id="notes">
+    <div class="card no-print">
+      <div class="row">
+        <h2>📚 Ders Notları</h2>
+        <button class="btn o sm" onclick="printSection('notes')">🖨️ PDF / A4 Yazdır</button>
+      </div>
+      <form id="noteForm" style="margin-top:10px">
+        <div class="f" style="margin-bottom:8px">
+          <input id="noteTitle" placeholder="Not başlığı" required style="flex:2;min-width:180px">
+          <select id="noteTag">
+            <option value="sinav">Sınavlık</option>
+            <option value="ozet">Özet</option>
+            <option value="odev">Ödev</option>
+            <option value="genel">Genel</option>
+          </select>
+          <button class="btn">Kaydet</button>
+        </div>
+        <textarea id="noteBody" placeholder="Not içeriği..." required></textarea>
+      </form>
+      <div class="f" style="margin-top:10px" id="noteFilters">
+        <button class="chip on" data-tag="all">Tümü</button>
+        <button class="chip" data-tag="sinav">Sınavlık</button>
+        <button class="chip" data-tag="ozet">Özet</button>
+        <button class="chip" data-tag="odev">Ödev</button>
+        <button class="chip" data-tag="genel">Genel</button>
+      </div>
+    </div>
+    <div id="notesList"></div>
+  </section>
+
+  <!-- POMODORO -->
+  <section id="pomo">
+    <div class="card" style="text-align:center">
+      <h2>⏱️ Pomodoro</h2>
+      <div class="pomo-time" id="pomoDisplay">25:00</div>
+      <div class="f" style="justify-content:center;margin-bottom:12px">
+        <button class="btn" id="pomoStart">▶ Başlat</button>
+        <button class="btn o" id="pomoPause">⏸ Duraklat</button>
+        <button class="btn o" id="pomoReset">↺ Sıfırla</button>
+      </div>
+      <div class="f" style="justify-content:center;margin-bottom:14px">
+        <button class="chip on" onclick="setPomoMin(25,this)">25 dk</button>
+        <button class="chip" onclick="setPomoMin(5,this)">5 dk</button>
+        <button class="chip" onclick="setPomoMin(50,this)">50 dk</button>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <h3>🎧 Odak Sesleri</h3>
+      <div class="f" style="justify-content:center">
+        <button class="chip on" data-sound="none">🔇 Kapalı</button>
+        <button class="chip" data-sound="rain">🌧️ Yağmur</button>
+        <button class="chip" data-sound="library">📚 Kütüphane</button>
+        <button class="chip" data-sound="white">〰️ Beyaz Gürültü</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- İLERLEME -->
+  <section id="stats">
+    <div class="card">
+      <h2>📊 İlerleme & Hedefler</h2>
+      <div class="f">
+        <label>Günlük Kelime Hedefi: <input id="cfgWordGoal" type="number" min="1" max="200" style="width:75px"></label>
+        <label>Günlük Pomodoro: <input id="cfgPomoGoal" type="number" min="1" max="20" style="width:75px"></label>
+        <button class="btn sm" id="btnSaveGoals">Kaydet</button>
+      </div>
+      <p id="statsSummary" style="margin-top:12px;font-weight:700"></p>
+      <div class="f" style="margin-top:8px">
+        <button class="chip on" data-metric="xp">XP</button>
+        <button class="chip" data-metric="tests">Test</button>
+        <button class="chip" data-metric="pomos">Pomodoro</button>
+      </div>
+      <div class="chart" id="weeklyChart"></div>
+    </div>
+    <div class="card">
+      <h3>🏅 Rozetler</h3>
+      <div class="grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- PAYLAŞ / YEDEK -->
+  <section id="sync">
+    <div class="card">
+      <h2>🔗 Paylaşım Kodu & Yedek</h2>
+      <div class="f" style="margin-bottom:10px">
+        <button class="btn" id="btnGenCode">📤 Kod Üret</button>
+        <button class="btn o" id="btnCopyCode">📋 Kopyala</button>
+        <button class="btn o" id="btnExportJson">💾 JSON İndir</button>
+      </div>
+      <textarea id="syncCode" placeholder="Kod buraya..."></textarea>
+      <div class="f" style="margin-top:10px">
+        <button class="btn ok" id="btnImportCode">📥 Kodu İçe Aktar</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayStr = (ago=0) => { const d = new Date(); d.setDate(d.getDate()-ago); return d.toISOString().slice(0,10); };
+
+const def = () => ({
+  words: [
+    {w:'achieve',s:'başarmak',l:'İngilizce',e:'She worked hard to achieve her goals.'},
+    {w:'improve',s:'geliştirmek',l:'İngilizce',e:'Reading helps you improve your vocabulary.'},
+    {w:'Haus',s:'ev',l:'Almanca',e:'Das Haus ist sehr groß.'}
+  ],
+  errors: [],
+  notes: [{id:1, title:'Örnek Not', body:'Ders notlarını buraya ekleyebilirsin.', tag:'ozet', pinned:true}],
+  xp: 0, streak: 1, lastDay: todayStr(),
+  todayWords: 0, todayPomos: 0, wordGoal: 10, pomoGoal: 1,
+  speedRecord: 0, perfectQuiz: false, daily: {}, light: false
+});
+
+let S = (() => {
+  try { return {...def(), ...JSON.parse(localStorage.getItem('ogrenixl_v1') || '{}')}; }
+  catch { return def(); }
+})();
+
+function ensureToday() {
+  const t = todayStr();
+  if (S.lastDay !== t) {
+    S.streak = (S.lastDay === todayStr(1)) ? (S.streak || 0) + 1 : 1;
+    S.lastDay = t; S.todayWords = 0; S.todayPomos = 0;
+  }
+  if (!S.daily[t]) S.daily[t] = {xp:0, tests:0, pomos:0};
+}
+function save() { ensureToday(); localStorage.setItem('ogrenixl_v1', JSON.stringify(S)); }
+function toast(m) { const el = $('#toast'); el.textContent = m; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display='none', 2400); }
+function addXP(a, e={}) {
+  ensureToday(); const t = todayStr();
+  S.xp += a; S.daily[t].xp += a;
+  if (e.tests) S.daily[t].tests += e.tests;
+  if (e.pomos) { S.daily[t].pomos += e.pomos; S.todayPomos += e.pomos; }
+  if (e.words) S.todayWords += e.words;
+  save();
+}
+
+if (S.light) document.documentElement.setAttribute('data-light', '');
+$('#btnTheme').onclick = () => { S.light = !S.light; document.documentElement.toggleAttribute('data-light', S.light); save(); };
+
+function openTab(id) {
+  $$('section').forEach(s => s.classList.toggle('on', s.id === id));
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+  if (id === 'nb') renderNb();
+  if (id === 'err') renderErrors();
+  if (id === 'quiz') { $('#quizHome').style.display='block'; $('#quizPlay').style.display='none'; $('#speedRecord').textContent = S.speedRecord; }
+  if (id === 'notes') renderNotes();
+  if (id === 'stats') renderStats();
+}
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) openTab(b.dataset.t); };
+
+function speakText(txt, lang) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = /alm/i.test(lang) ? 'de-DE' : 'en-US';
+  speechSynthesis.speak(u);
+}
+
+function renderNb() {
+  const q = ($('#nbFilter')?.value || '').toLowerCase();
+  const list = S.words.filter(x => (x.w + ' ' + x.s).toLowerCase().includes(q));
+  $('#nbCount').textContent = S.words.length;
+  $('#nbList').innerHTML = list.length ? list.map(x => `
+    <div class="nbi">
+      <div><b>${esc(x.w)}</b> — ${esc(x.s)} <small style="color:var(--mut)">(${esc(x.l)})</small>
+      ${x.e ? `<br><small style="color:var(--mut)">Örnek: ${esc(x.e)}</small>` : ''}</div>
+      <div class="f no-print">
+        <button class="ib" onclick="speakText('${esc(x.w)}','${esc(x.l)}')">🔊</button>
+        <button class="ib" onclick="delWord('${esc(x.w)}')">✕</button>
+      </div>
+    </div>
+  `).join('') : '<p style="color:var(--mut)">Kelime yok.</p>';
+}
+window.delWord = w => { S.words = S.words.filter(x => x.w !== w); save(); renderNb(); };
+$('#nbFilter').oninput = renderNb;
+$('#nbForm').onsubmit = e => {
+  e.preventDefault();
+  const w = $('#nw').value.trim(), s = $('#ns').value.trim(), l = $('#nl').value.trim() || 'İngilizce', ex = $('#ne').value.trim();
+  if (!w || !s) return;
+  S.words.unshift({w, s, l, e: ex});
+  addXP(5, {words: 1});
+  $('#nw').value = $('#ns').value = $('#ne').value = '';
+  renderNb(); toast('Eklendi (+5 XP)');
+};
+
+function parseBulk(text) {
+  let added = 0;
+  text.split(/\r?\n/).forEach(line => {
+    const p = line.split(/\s*[-;,]\s*/);
+    if (p.length >= 2 && p[0].trim() && p[1].trim()) {
+      const w = p[0].trim(), s = p[1].trim();
+      if (!S.words.some(x => x.w.toLowerCase() === w.toLowerCase())) {
+        S.words.unshift({w, s, l:'İngilizce', e: p[2]?.trim() || ''}); added++;
+      }
+    }
+  });
+  if (added) { addXP(added*2, {words:added}); renderNb(); toast(`${added} kelime eklendi`); }
+}
+$('#btnBulkAdd').onclick = () => { parseBulk($('#bulkInput').value); $('#bulkInput').value = ''; };
+$('#csvFile').onchange = async e => { const f = e.target.files[0]; if (f) { parseBulk(await f.text()); e.target.value = ''; } };
+
+function renderErrors() {
+  $('#errCount').textContent = S.errors.length;
+  $('#errList').innerHTML = S.errors.length ? S.errors.map(x => `
+    <div class="nbi">
+      <div><b>${esc(x.w)}</b> — ${esc(x.s)}</div>
+      <button class="btn ok sm" onclick="removeError('${esc(x.w)}')">✓ Öğrendim</button>
+    </div>
+  `).join('') : '<p style="color:var(--mut)">Hata defteri boş.</p>';
+}
+window.removeError = w => { S.errors = S.errors.filter(x => x.w !== w); save(); renderErrors(); };
+$('#btnClearErr').onclick = () => { S.errors = []; save(); renderErrors(); };
+$('#btnRetryErr').onclick = () => { if (!S.errors.length) return toast('Hata yok.'); openTab('quiz'); startQuiz('errors'); };
+
+let Q=[], qi=0, qScore=0, qWrong=0, qMode='', qTimer=null, qLeft=60;
+const shuf = a => [...a].sort(() => Math.random() - .5);
+window.startQuiz = mode => {
+  clearInterval(qTimer); qMode=mode; qScore=0; qWrong=0; qi=0;
+  let pool = mode === 'errors' ? [...S.errors] : [...S.words];
+  if (mode === 'cloze') pool = pool.filter(x => x.e && x.e.toLowerCase().includes(x.w.toLowerCase()));
+  if (pool.length < 2) return toast('En az 2 uygun kelime gerekli.');
+  Q = shuf(pool);
+  $('#quizHome').style.display='none'; $('#quizPlay').style.display='block';
+  if (mode === 'speed') {
+    qLeft = 60;
+    qTimer = setInterval(() => { qLeft--; const el = $('#qClock'); if (el) el.textContent = qLeft+' sn'; if (qLeft<=0) finishQuiz(); }, 1000);
+  }
+  renderQ();
+};
+function renderQ() {
+  if (qi >= Q.length) return (qMode==='speed' && qLeft>0) ? (Q=shuf(S.words), qi=0, renderQ()) : finishQuiz();
+  const it = Q[qi];
+  const opts = shuf([it, ...shuf(S.words.filter(x => x.w !== it.w)).slice(0,3)]);
+  let prompt = `“${esc(it.w)}” anlamı nedir?`, showWord = false;
+  if (qMode === 'cloze') {
+    prompt = `Boşluğu doldur: <em>“${esc(it.e.replace(new RegExp(it.w,'i'),'_____'))}”</em>`;
+    showWord = true;
+  }
+  $('#quizPlay').innerHTML = `
+    <div class="row"><b>${qMode==='speed'?'⚡ 60 Sn':`${qi+1}/${Q.length}`}</b><span>${qMode==='speed'?`<b id="qClock">${qLeft} sn</b> · `:''}Doğru: ${qScore}</span></div>
+    <p style="font-size:20px">${prompt}</p>
+    <div class="opts">${opts.map(o => `<button class="opt" data-ok="${o.w===it.w}">${esc(showWord?o.w:o.s)}</button>`).join('')}</div>
+    <div id="qFb" style="font-weight:700"></div>
+    <button class="btn o sm" onclick="finishQuiz()">Bitir</button>
+  `;
+  let lock = false;
+  $$('#quizPlay .opt').forEach(b => b.onclick = () => {
+    if (lock) return; lock = true;
+    $$('#quizPlay .opt').forEach(x => { if (x.dataset.ok==='true') x.classList.add('ok'); });
+    if (b.dataset.ok==='true') { qScore++; addXP(10); $('#qFb').textContent='Doğru! +10 XP'; if(qMode==='errors') S.errors=S.errors.filter(x=>x.w!==it.w); }
+    else { qWrong++; b.classList.add('no'); $('#qFb').textContent='Yanlış! Hata defterine eklendi.'; if(!S.errors.some(x=>x.w===it.w)) S.errors.unshift(it); }
+    save(); setTimeout(() => { qi++; renderQ(); }, 650);
+  });
+}
+window.finishQuiz = () => {
+  clearInterval(qTimer); addXP(0,{tests:1});
+  if (qMode==='speed' && qScore>S.speedRecord) S.speedRecord=qScore;
+  if (qScore>=3 && qWrong===0) S.perfectQuiz=true;
+  save();
+  $('#quizPlay').innerHTML = `<div style="text-align:center"><h3>${qScore} Doğru, ${qWrong} Yanlış</h3><button class="btn" onclick="openTab('quiz')">Tamam</button></div>`;
+};
+
+let noteTag = 'all';
+const TAGS = {sinav:'Sınavlık', ozet:'Özet', odev:'Ödev', genel:'Genel'};
+function renderNotes() {
+  const list = [...S.notes].sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)).filter(n=>noteTag==='all'||n.tag===noteTag);
+  $('#notesList').innerHTML = list.map(n=>`
+    <div class="card">
+      <div class="row">
+        <div>${n.pinned?'📌 ':''}<b>${esc(n.title)}</b><span class="tag ${n.tag}">${TAGS[n.tag]}</span></div>
+        <div class="f no-print"><button class="ib" onclick="togglePin(${n.id})">📌</button><button class="ib" onclick="delNote(${n.id})">✕</button></div>
+      </div>
+      <p style="white-space:pre-wrap;margin:10px 0 0">${esc(n.body)}</p>
+    </div>
+  `).join('');
+}
+window.togglePin = id => { const n = S.notes.find(x=>x.id===id); if(n) n.pinned=!n.pinned; save(); renderNotes(); };
+window.delNote = id => { S.notes = S.notes.filter(x=>x.id!==id); save(); renderNotes(); };
+$('#noteForm').onsubmit = e => {
+  e.preventDefault();
+  S.notes.unshift({id:Date.now(), title:$('#noteTitle').value.trim(), body:$('#noteBody').value.trim(), tag:$('#noteTag').value, pinned:false});
+  $('#noteTitle').value=$('#noteBody').value=''; addXP(5); renderNotes();
+};
+$('#noteFilters').onclick = e => { const b=e.target.closest('button'); if(!b) return; noteTag=b.dataset.tag; $$('#noteFilters .chip').forEach(c=>c.classList.toggle('on',c===b)); renderNotes(); };
+window.printSection = id => { $$('section').forEach(s=>s.classList.remove('print-target')); $('#'+id).classList.add('print-target'); window.print(); };
+
+let pomoSec=25*60, pomoInt=null, activeSound='none', audioCtx=null, noiseNode=null;
+function startNoise(type){
+  if(noiseNode){try{noiseNode.stop()}catch{} noiseNode=null;}
+  if(type==='none') return;
+  audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+  const buf = audioCtx.createBuffer(1, 2*audioCtx.sampleRate, audioCtx.sampleRate);
+  const out = buf.getChannelData(0); let last=0;
+  for(let i=0;i<out.length;i++){const w=Math.random()*2-1; out[i]=type==='rain'?(last+.04*w)/1.04*2.5:type==='library'?(last+.015*w)/1.015*1.8:w*.15; last=out[i];}
+  noiseNode = audioCtx.createBufferSource(); noiseNode.buffer=buf; noiseNode.loop=true;
+  const g=audioCtx.createGain(); g.gain.value=.25; noiseNode.connect(g); g.connect(audioCtx.destination); noiseNode.start();
+}
+function updPomo(){ $('#pomoDisplay').textContent=`${String(Math.floor(pomoSec/60)).padStart(2,'0')}:${String(pomoSec%60).padStart(2,'0')}`; }
+window.setPomoMin=(m,b)=>{clearInterval(pomoInt);pomoInt=null;pomoSec=m*60;updPomo();b.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');};
+$('#pomoStart').onclick=()=>{if(pomoInt)return;if(activeSound!=='none')startNoise(activeSound);pomoInt=setInterval(()=>{pomoSec--;updPomo();if(pomoSec<=0){clearInterval(pomoInt);pomoInt=null;if(noiseNode)noiseNode.stop();addXP(25,{pomos:1});toast('Pomodoro bitti! +25 XP');pomoSec=25*60;updPomo();}},1000);};
+$('#pomoPause').onclick=()=>{clearInterval(pomoInt);pomoInt=null;if(noiseNode){try{noiseNode.stop()}catch{}}};
+$('#pomoReset').onclick=()=>{clearInterval(pomoInt);pomoInt=null;pomoSec=25*60;updPomo();};
+$$('[data-sound]').forEach(b=>b.onclick=()=>{activeSound=b.dataset.sound;$$('[data-sound]').forEach(c=>c.classList.toggle('on',c===b));if(pomoInt)startNoise(activeSound);});
+
+let metric='xp';
+function renderStats(){
+  ensureToday();
+  $('#cfgWordGoal').value=S.wordGoal; $('#cfgPomoGoal').value=S.pomoGoal;
+  $('#statsSummary').textContent=`XP: ${S.xp} · 🔥 ${S.streak} Gün · Kelime: ${S.words.length}`;
+  const days=[6,5,4,3,2,1,0].map(a=>todayStr(a));
+  const vals=days.map(d=>(S.daily[d]&&S.daily[d][metric])||0);
+  const max=Math.max(1,...vals);
+  $('#weeklyChart').innerHTML=days.map((d,i)=>`<div class="bar-col"><span class="bar-val">${vals[i]}</span><div class="bar-fill" style="height:${vals[i]/max*100}%"></div><span class="bar-lbl">${d.slice(5)}</span></div>`).join('');
+  const badges=[['🌱 10 Kelime',S.words.length>=10],['📚 50 Kelime',S.words.length>=50],['🔥 7 Gün Seri',S.streak>=7],['🏆 Hatasız Test',S.perfectQuiz],['⚡ 60sn Rekor 10+',S.speedRecord>=10],['⏱️ İlk Pomodoro',Object.values(S.daily).some(x=>x.pomos>=1)]];
+  $('#badgeGrid').innerHTML=badges.map(([t,ok])=>`<div class="card" style="margin:0;background:var(--card2);opacity:${ok?1:.5}">${ok?'✅':'🔒'} ${t}</div>`).join('');
+}
+$('#btnSaveGoals').onclick=()=>{S.wordGoal=Math.max(1,+$('#cfgWordGoal').value||10);S.pomoGoal=Math.max(1,+$('#cfgPomoGoal').value||1);save();renderStats();toast('Kaydedildi');};
+$$('[data-metric]').forEach(b=>b.onclick=()=>{metric=b.dataset.metric;$$('[data-metric]').forEach(c=>c.classList.toggle('on',c===b));renderStats();});
+
+$('#btnGenCode').onclick=()=>$('#syncCode').value=btoa(unescape(encodeURIComponent(JSON.stringify({w:S.words,n:S.notes}))));
+$('#btnCopyCode').onclick=()=>{if($('#syncCode').value){navigator.clipboard?.writeText($('#syncCode').value);toast('Kopyalandı');}};
+$('#btnImportCode').onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('#syncCode').value.trim()))));(d.w||[]).forEach(w=>{if(!S.words.some(x=>x.w===w.w))S.words.push(w)});(d.n||[]).forEach(n=>{if(!S.notes.some(x=>x.title===n.title))S.notes.push(n)});save();toast('İçe aktarıldı');}catch{toast('Geçersiz kod');}};
+$('#btnExportJson').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='OGRENIXL-yedek.json';a.click();};
+
+renderNb();
+</script>
+</body>
+</html>

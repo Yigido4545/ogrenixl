@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#facc15">
+<meta name="description" content="OGRENİXL ULTRA - Öğrenme, Tekrar, Odaklanma, Notlar ve Test Sistemi">
+<title>OGRENİXL ULTRA – Öğren, Geliş, Başar!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23facc15'/><text x='50' y='67' font-family='Arial,sans-serif' font-size='48' font-weight='900' text-anchor='middle' fill='%23111'>ÖX</text></svg>">
+<script>
+// Inline PWA Manifest
+const manifest = {
+  name: "OGRENİXL ULTRA",
+  short_name: "OGRENİXL",
+  description: "Gelişmiş Kelime, Ders Notu, Pomodoro ve Test Uygulaması",
+  start_url: "./",
+  display: "standalone",
+  background_color: "#0d0d0d",
+  theme_color: "#facc15",
+  icons: [{
+    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23facc15'/><text x='96' y='128' font-family='Arial,sans-serif' font-size='88' font-weight='900' text-anchor='middle' fill='%23111'>ÖX</text></svg>",
+    sizes: "192x192",
+    type: "image/svg+xml"
+  }]
+};
+const mLink = document.createElement('link');
+mLink.rel = 'manifest';
+mLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+document.head.appendChild(mLink);
+</script>
+<style>
+:root {
+  --bg: #0d0d0d;
+  --card: #171717;
+  --card2: #222222;
+  --line: #333333;
+  --ink: #f4f4f4;
+  --mut: #a3a3a3;
+  --y: #facc15;
+  --yd: #ca8a04;
+  --ok: #22c55e;
+  --no: #ef4444;
+  --blue: #3b82f6;
+  --purple: #a855f7;
+}
+html[data-light] {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --card2: #f1f5f9;
+  --line: #cbd5e1;
+  --ink: #0f172a;
+  --mut: #475569;
+  --y: #eab308;
+  --yd: #a16207;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  padding-bottom: 60px;
+}
+header {
+  background: #000;
+  color: #fff;
+  border-bottom: 2px solid var(--y);
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+html[data-light] header { background: #111827; }
+.in { max-width: 1000px; margin: auto; }
+.top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.logo {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--y); color: #111;
+  font-weight: 900; font-size: 18px;
+  display: grid; place-items: center;
+}
+.brand { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+.brand span { color: var(--y); }
+.top-actions { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+nav {
+  display: flex; gap: 6px; overflow-x: auto;
+  margin-top: 10px; padding-bottom: 2px; scrollbar-width: none;
+}
+nav button {
+  white-space: nowrap; flex: none;
+  background: #1f1f1f; border: 1px solid #333; color: #e5e5e5;
+  font: 600 13px inherit; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+}
+nav button.on { background: var(--y); color: #111; border-color: var(--y); font-weight: 800; }
+nav button kbd {
+  font-size: 10px; opacity: 0.6; margin-left: 4px;
+  background: rgba(0,0,0,0.2); padding: 1px 4px; border-radius: 4px;
+}
+main { max-width: 1000px; margin: auto; padding: 16px; }
+section { display: none; }
+section.on { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 18px; margin-bottom: 14px;
+}
+.card h2, .card h3 { margin: 0 0 12px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.f { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+input, select, textarea {
+  background: var(--card2); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; font: inherit; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--y); }
+textarea { width: 100%; min-height: 90px; resize: vertical; }
+.btn {
+  background: var(--y); color: #111; border: 0;
+  border-radius: 10px; padding: 10px 15px;
+  font: 700 14px inherit; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn.o { background: var(--card2); color: var(--ink); border: 1px solid var(--line); }
+.btn.ok { background: var(--ok); color: #fff; }
+.btn.no { background: var(--no); color: #fff; }
+.btn.sm { padding: 6px 10px; font-size: 12px; }
+.ib {
+  background: var(--card2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; width: 34px; height: 34px; cursor: pointer;
+  display: inline-grid; place-items: center;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--card2); border: 1px solid var(--line);
+  color: var(--ink); padding: 6px 12px; border-radius: 99px;
+  font-size: 13px; cursor: pointer;
+}
+.chip.on { background: var(--y); color: #111; border-color: var(--y); font-weight: 700; }
+.tag {
+  display: inline-block; padding: 3px 9px; border-radius: 99px;
+  font-size: 11px; font-weight: 700; color: #fff;
+}
+.tag.sinav { background: #ef4444; }
+.tag.ozet { background: #3b82f6; }
+.tag.odev { background: #a855f7; }
+.tag.genel { background: #64748b; }
+
+.nbi {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.nbi:last-child { border-bottom: 0; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media(max-width:520px){ .opts { grid-template-columns: 1fr; } }
+.opt {
+  background: var(--card2); color: var(--ink); border: 2px solid var(--line);
+  border-radius: 12px; padding: 14px; font: 600 15px inherit; cursor: pointer; text-align: left;
+}
+.opt.ok { background: rgba(34,197,94,.2); border-color: var(--ok); }
+.opt.no { background: rgba(239,68,68,.2); border-color: var(--no); }
+
+/* Progress Ring */
+.ring-wrap { display: flex; align-items: center; gap: 14px; }
+.ring { width: 72px; height: 72px; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 7; }
+.ring .bg { stroke: var(--line); }
+.ring .fg { stroke: var(--y); stroke-linecap: round; transition: stroke-dashoffset .4s ease; }
+
+/* Weekly Bar Chart */
+.chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding: 16px 8px 6px; border-bottom: 1px solid var(--line); }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+.bar-fill { width: 100%; max-width: 38px; background: var(--y); border-radius: 6px 6px 0 0; min-height: 4px; transition: height .4s ease; }
+.bar-lbl { font-size: 11px; color: var(--mut); margin-top: 6px; }
+.bar-val { font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+
+/* Pomodoro */
+.pomo-time { font-size: 58px; font-weight: 900; letter-spacing: 2px; text-align: center; margin: 10px 0; color: var(--y); font-variant-numeric: tabular-nums; }
+
+/* Toast */
+#toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: var(--y); color: #111; font-weight: 700; padding: 10px 18px;
+  border-radius: 99px; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  z-index: 999; display: none;
+}
+
+/* Modal */
+dialog {
+  background: var(--card); color: var(--ink); border: 2px solid var(--y);
+  border-radius: 16px; padding: 18px; width: min(94vw, 480px);
+}
+dialog::backdrop { background: rgba(0,0,0,.75); }
+
+/* Print Layout (A4) */
+@media print {
+  header, nav, .no-print, #toast, dialog { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0; }
+  main { max-width: 100%; padding: 0; }
+  section { display: none !important; }
+  section.print-target { display: block !important; }
+  .card { border: 1px solid #ccc; background: #fff !important; color: #000 !important; page-break-inside: avoid; }
+  .nbi { border-bottom: 1px solid #ddd; }
+  .tag { border: 1px solid #333; color: #000 !important; background: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <div class="top">
+      <div class="logo">ÖX</div>
+      <div class="brand">OGRENİ<span>XL</span> ULTRA</div>
+      <div class="top-actions">
+        <button class="ib" id="btnKbd" title="Kısayollar (?)">⌨️</button>
+        <button class="ib" id="btnTheme" title="Tema Değiştir">🌓</button>
+        <button class="btn sm" id="btnInstall">📲 Yükle</button>
+      </div>
+    </div>
+    <nav id="tabs">
+      <button data-t="dict" class="on">📖 Sözlük <kbd>1</kbd></button>
+      <button data-t="nb">📒 Defter <kbd>2</kbd></button>
+      <button data-t="err">⚠️ Hata Defteri <kbd>3</kbd></button>
+      <button data-t="quiz">🧠 Sınav & Hızlı Test <kbd>4</kbd></button>
+      <button data-t="notes">📚 Ders Notları <kbd>5</kbd></button>
+      <button data-t="pomo">⏱️ Pomodoro <kbd>6</kbd></button>
+      <button data-t="stats">📊 İlerleme <kbd>7</kbd></button>
+      <button data-t="sync">🔗 Paylaş / Yedek <kbd>8</kbd></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1. SÖZLÜK -->
+  <section id="dict" class="on">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h2>📖 Sözlük & Hızlı Arama</h2>
+          <small style="color:var(--mut)">Aramak için <b>Ctrl+K</b>, yeni kelime eklemek için <b>N</b> tuşuna bas.</small>
+        </div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 80 80">
+            <circle class="bg" cx="40" cy="40" r="32"></circle>
+            <circle class="fg" id="goalRing" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="201"></circle>
+          </svg>
+          <div>
+            <b id="goalText">0 / 10 Kelime</b><br>
+            <small id="goalSub" style="color:var(--mut)">Bugünkü hedef</small>
+          </div>
+        </div>
+      </div>
+      <div class="f" style="margin-top:12px">
+        <input id="dictSearch" type="search" placeholder="Kelime veya anlam ara... (Ctrl+K)" style="flex:1;min-width:200px">
+        <button class="btn" id="btnDictGo">Ara</button>
+      </div>
+      <div id="dictResult" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card">
+      <h3>📦 Konu Bazlı Hazır Kelime Paketleri</h3>
+      <p style="color:var(--mut);margin-top:-6px">Tek tıkla kelime defterine ekle, sınavda ve cümle tamamlamada çöz:</p>
+      <div class="grid" id="packGrid"></div>
+    </div>
+  </section>
+
+  <!-- 2. KELİME DEFTERİM -->
+  <section id="nb">
+    <div class="card no-print">
+      <div class="row">
+        <h2>📒 Kelime Defterim (<span id="nbCount">0</span>)</h2>
+        <button class="btn o sm" onclick="printSection('nb')">🖨️ PDF / A4 Yazdır</button>
+      </div>
+      <form class="f" id="nbForm" style="margin-top:10px">
+        <input id="nw" placeholder="Kelime" required style="flex:1;min-width:120px">
+        <input id="ns" placeholder="Türkçe Anlamı" required style="flex:1;min-width:120px">
+        <input id="nl" placeholder="Dil (İng/Alm)" value="İngilizce" style="width:110px">
+        <input id="ne" placeholder="Örnek Cümle (opsiyonel)" style="flex:1.5;min-width:180px">
+        <button class="btn">+ Ekle</button>
+      </form>
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer;font-weight:700;color:var(--y)">📥 Toplu Kelime İçe Aktar (Kopyala-Yapıştır / CSV)</summary>
+        <p style="font-size:13px;color:var(--mut)">Her satıra <code>kelime - anlam</code> veya <code>kelime, anlam</code> şeklinde yaz (Excel/CSV'den yapıştırabilirsin):</p>
+        <textarea id="bulkInput" placeholder="apple - elma&#10;book - kitap&#10;water, su"></textarea>
+        <div class="f" style="margin-top:8px">
+          <input type="file" id="csvFile" accept=".csv,.txt" style="max-width:220px">
+          <button class="btn" id="btnBulkAdd">Toplu Ekle</button>
+        </div>
+      </details>
+    </div>
+    <div class="card">
+      <div class="f no-print" style="margin-bottom:10px">
+        <input id="nbFilter" type="search" placeholder="Defterde filtrele..." style="flex:1">
+      </div>
+      <div id="nbList"></div>
+    </div>
+  </section>
+
+  <!-- 3. HATA DEFTERİ -->
+  <section id="err">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h2>⚠️ Otomatik Hata Defteri (<span id="errCount">0</span>)</h2>
+          <small style="color:var(--mut)">Sınavda yanlış yaptığın kelimeler otomatik olarak burada toplanır.</small>
+        </div>
+        <div class="f">
+          <button class="btn" id="btnRetryErr">🔁 Hatalardan Sınav Başlat</button>
+          <button class="btn o sm" id="btnClearErr">Listeyi Temizle</button>
+        </div>
+      </div>
+      <div id="errList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- 4. SINAV & HIZLI TEST -->
+  <section id="quiz">
+    <div class="card" id="quizHome">
+      <h2>🧠 Sınav & Tekrar Merkezi</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card" style="margin:0;background:var(--card2)">
+          <h3>📝 Anlam Testi</h3>
+          <p style="font-size:13px;color:var(--mut)">Defterindeki kelimelerden klasik çoktan seçmeli sınav.</p>
+          <button class="btn" onclick="startQuiz('meaning')">Başlat</button>
+        </div>
+        <div class="card" style="margin:0;background:var(--card2)">
+          <h3>⚡ 60 Sn Hızlı Test Modu</h3>
+          <p style="font-size:13px;color:var(--mut)">Zamana karşı yarış! Rekorun: <b id="speedRecord">0</b> doğru.</p>
+          <button class="btn" onclick="startQuiz('speed')">60 Sn Başlat</button>
+        </div>
+        <div class="card" style="margin:0;background:var(--card2)">
+          <h3>✍️ Cümle Tamamlama</h3>
+          <p style="font-size:13px;color:var(--mut)">Örnek cümledeki boşluğa uygun kelimeyi yerleştir.</p>
+          <button class="btn" onclick="startQuiz('cloze')">Başlat</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="quizPlay" style="display:none"></div>
+  </section>
+
+  <!-- 5. DERS NOTLARI -->
+  <section id="notes">
+    <div class="card no-print">
+      <div class="row">
+        <h2>📚 Ders Notları</h2>
+        <button class="btn o sm" onclick="printSection('notes')">🖨️ PDF / A4 Yazdır</button>
+      </div>
+      <form id="noteForm" style="margin-top:10px">
+        <div class="f" style="margin-bottom:8px">
+          <input id="noteTitle" placeholder="Not başlığı (ör. Üslü İfadeler)" required style="flex:2;min-width:180px">
+          <select id="noteTag">
+            <option value="sinav">🔴 Sınavlık</option>
+            <option value="ozet">🔵 Özet</option>
+            <option value="odev">🟣 Ödev</option>
+            <option value="genel">⚪ Genel</option>
+          </select>
+          <button class="btn">Not Kaydet</button>
+        </div>
+        <textarea id="noteBody" placeholder="Not içeriğini buraya yaz..." required></textarea>
+      </form>
+      <div class="f" style="margin-top:10px" id="noteFilters">
+        <button class="chip on" data-tag="all">Tümü</button>
+        <button class="chip" data-tag="sinav">Sınavlık</button>
+        <button class="chip" data-tag="ozet">Özet</button>
+        <button class="chip" data-tag="odev">Ödev</button>
+        <button class="chip" data-tag="genel">Genel</button>
+      </div>
+    </div>
+    <div id="notesList"></div>
+  </section>
+
+  <!-- 6. POMODORO & ODAK SESLERİ -->
+  <section id="pomo">
+    <div class="card" style="text-align:center">
+      <h2>⏱️ Pomodoro Odaklanma Sayacı</h2>
+      <div class="pomo-time" id="pomoDisplay">25:00</div>
+      <div class="f" style="justify-content:center;margin-bottom:14px">
+        <button class="btn" id="pomoStart">▶ Başlat</button>
+        <button class="btn o" id="pomoPause">⏸ Duraklat</button>
+        <button class="btn o" id="pomoReset">↺ Sıfırla</button>
+      </div>
+      <div class="f" style="justify-content:center;margin-bottom:14px">
+        <button class="chip on" onclick="setPomoMin(25,this)">25 dk Ders</button>
+        <button class="chip" onclick="setPomoMin(5,this)">5 dk Mola</button>
+        <button class="chip" onclick="setPomoMin(50,this)">50 dk Derin</button>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h3>🎧 Odak Sesleri (Web Audio)</h3>
+      <div class="f" style="justify-content:center">
+        <button class="chip on" data-sound="none">🔇 Kapalı</button>
+        <button class="chip" data-sound="rain">🌧️ Hafif Yağmur</button>
+        <button class="chip" data-sound="library">📚 Kütüphane</button>
+        <button class="chip" data-sound="white">〰️ Beyaz Gürültü</button>
+      </div>
+      <p style="font-size:12px;color:var(--mut);margin-top:10px">Sesler tarayıcıda canlı üretilir, internet gerektirmez.</p>
+    </div>
+  </section>
+
+  <!-- 7. İLERLEME, GRAFİK, ROZETLER & HEDEFLER -->
+  <section id="stats">
+    <div class="card">
+      <h2>🎯 Günlük Hedef & Ayarlar</h2>
+      <div class="f">
+        <label>Günlük Kelime Hedefi: <input id="cfgWordGoal" type="number" min="1" max="200" style="width:80px"></label>
+        <label>Günlük Pomodoro: <input id="cfgPomoGoal" type="number" min="1" max="20" style="width:80px"></label>
+        <button class="btn sm" id="btnSaveGoals">Kaydet</button>
+      </div>
+      <p id="statsSummary" style="margin-top:12px;font-weight:700"></p>
+    </div>
+    <div class="card">
+      <h3>📊 Haftalık İlerleme Grafiği (Son 7 Gün)</h3>
+      <div class="f" style="margin-bottom:8px">
+        <button class="chip on" data-metric="xp">XP</button>
+        <button class="chip" data-metric="tests">Çözülen Test</button>
+        <button class="chip" data-metric="pomos">Pomodoro</button>
+      </div>
+      <div class="chart" id="weeklyChart"></div>
+    </div>
+    <div class="card">
+      <h3>🏅 Başarım Rozetleri</h3>
+      <div class="grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- 8. ÇOKLU CİHAZ PAYLAŞIM KODU & YEDEK -->
+  <section id="sync">
+    <div class="card">
+      <h2>🔗 Paylaşım Kodu & Senkronizasyon</h2>
+      <p style="color:var(--mut)">Kelime defterini ve ders notlarını kısa bir kod veya dosya olarak başka bir cihaza aktar.</p>
+      <div class="f" style="margin-bottom:10px">
+        <button class="btn" id="btnGenCode">📤 Paylaşım Kodu Üret</button>
+        <button class="btn o" id="btnCopyCode">📋 Kodu Kopyala</button>
+        <button class="btn o" id="btnExportJson">💾 JSON Yedek İndir</button>
+      </div>
+      <textarea id="syncCode" placeholder="Üretilen kod burada görünür veya arkadaşından aldığın kodu buraya yapıştır..."></textarea>
+      <div class="f" style="margin-top:10px">
+        <button class="btn ok" id="btnImportCode">📥 Kodu İçe Aktar (Birleştir)</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Kısayol Modalı -->
+<dialog id="kbdDialog">
+  <h3>⌨️ Klavye Kısayolları</h3>
+  <ul style="padding-left:18px;line-height:2">
+    <li><b>Ctrl + K</b>: Sözlük aramaya odaklan</li>
+    <li><b>1 – 8</b>: Sekmeler arası hızlı geçiş</li>
+    <li><b>N</b>: Yeni kelime ekleme ekranına git</li>
+    <li><b>?</b>: Bu menüyü aç / kapat</li>
+  </ul>
+  <button class="btn" onclick="document.getElementById('kbdDialog').close()">Kapat</button>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayStr = (ago=0) => { const d = new Date(); d.setDate(d.getDate()-ago); return d.toISOString().slice(0,10); };
+
+// Ready-made vocabulary packs
+const PACKS = [
+  { id:'lgs', name:'LGS / YKS Temel', lang:'İngilizce', desc:'Sınavlarda en sık çıkan 8 temel kelime', words:[
+    {w:'achieve',s:'başarmak',l:'İngilizce',e:'She worked hard to achieve her goals.'},
+    {w:'improve',s:'geliştirmek',l:'İngilizce',e:'Reading helps you improve your vocabulary.'},
+    {w:'environment',s:'çevre',l:'İngilizce',e:'We must protect the environment.'},
+    {w:'solution',s:'çözüm',l:'İngilizce',e:'We found a good solution to the problem.'},
+    {w:'knowledge',s:'bilgi',l:'İngilizce',e:'Knowledge is power.'},
+    {w:'decision',s:'karar',l:'İngilizce',e:'It was a difficult decision to make.'},
+    {w:'discover',s:'keşfetmek',l:'İngilizce',e:'Scientists discover new planets every year.'},
+    {w:'opportunity',s:'fırsat',l:'İngilizce',e:'This is a great opportunity for you.'}
+  ]},
+  { id:'daily', name:'Günlük İngilizce', lang:'İngilizce', desc:'Günlük konuşmada sık kullanılan ifadeler', words:[
+    {w:'awesome',s:'harika',l:'İngilizce',e:'The concert last night was awesome!'},
+    {w:'actually',s:'aslında',l:'İngilizce',e:'Actually, I prefer tea over coffee.'},
+    {w:'borrow',s:'ödünç almak',l:'İngilizce',e:'Can I borrow your pen for a minute?'},
+    {w:'habit',s:'alışkanlık',l:'İngilizce',e:'Waking up early is a good habit.'},
+    {w:'patient',s:'sabırlı',l:'İngilizce',e:'Be patient, the bus will arrive soon.'}
+  ]},
+  { id:'travel', name:'Seyahat', lang:'İngilizce', desc:'Yolculuk ve havaalanı kelimeleri', words:[
+    {w:'luggage',s:'bagaj',l:'İngilizce',e:'Do not leave your luggage unattended.'},
+    {w:'boarding pass',s:'biniş kartı',l:'İngilizce',e:'Please show your boarding pass at the gate.'},
+    {w:'departure',s:'kalkış',l:'İngilizce',e:'The departure time is 10:30 AM.'},
+    {w:'reservation',s:'rezervasyon',l:'İngilizce',e:'I have a hotel reservation for two nights.'}
+  ]},
+  { id:'de_a1', name:'Almanca A1', lang:'Almanca', desc:'Başlangıç seviyesi Almanca kelimeler', words:[
+    {w:'Haus',s:'ev',l:'Almanca',e:'Das Haus ist sehr groß.'},
+    {w:'Wasser',s:'su',l:'Almanca',e:'Ich trinke jeden Tag Wasser.'},
+    {w:'Freund',s:'arkadaş',l:'Almanca',e:'Er ist mein bester Freund.'},
+    {w:'Buch',s:'kitap',l:'Almanca',e:'Ich lese ein interessantes Buch.'},
+    {w:'lernen',s:'öğrenmek',l:'Almanca',e:'Wir lernen zusammen Deutsch.'}
+  ]}
+];
+
+// Default state
+const defaultState = () => ({
+  words: [...PACKS[0].words.slice(0,4), ...PACKS[3].words.slice(0,2)],
+  errors: [],
+  notes: [{id:1, title:'Örnek Sınav Notu: Simple Present', body:'Geniş zamanda He/She/It özneleriyle fiile -s takısı gelir.', tag:'sinav', pinned:true, date:todayStr()}],
+  xp: 0,
+  streak: 1,
+  lastDay: todayStr(),
+  todayWords: 0,
+  todayPomos: 0,
+  wordGoal: 10,
+  pomoGoal: 1,
+  speedRecord: 0,
+  perfectQuiz: false,
+  daily: {}, // {'2026-12-30': {xp:0, tests:0, pomos:0}}
+  light: false
+});
+
+let S = (() => {
+  try {
+    const raw = localStorage.getItem('ogrenixl_ultra_v1');
+    return raw ? {...defaultState(), ...JSON.parse(raw)} : defaultState();
+  } catch { return defaultState(); }
+})();
+
+function ensureToday() {
+  const t = todayStr();
+  if (S.lastDay !== t) {
+    const yest = todayStr(1);
+    S.streak = (S.lastDay === yest) ? (S.streak || 0) + 1 : 1;
+    S.lastDay = t;
+    S.todayWords = 0;
+    S.todayPomos = 0;
+  }
+  if (!S.daily[t]) S.daily[t] = {xp:0, tests:0, pomos:0};
+}
+function save() {
+  ensureToday();
+  localStorage.setItem('ogrenixl_ultra_v1', JSON.stringify(S));
+  updateGoalRing();
+}
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.style.display = 'none', 2600);
+}
+function addXP(amt, extra={}) {
+  ensureToday();
+  const t = todayStr();
+  S.xp += amt;
+  S.daily[t].xp += amt;
+  if (extra.tests) S.daily[t].tests += extra.tests;
+  if (extra.pomos) { S.daily[t].pomos += extra.pomos; S.todayPomos += extra.pomos; }
+  if (extra.words) S.todayWords += extra.words;
+  save();
+}
+
+// Theme
+if (S.light) document.documentElement.setAttribute('data-light', '');
+$('#btnTheme').onclick = () => {
+  S.light = !S.light;
+  document.documentElement.toggleAttribute('data-light', S.light);
+  save();
+};
+
+// Tabs
+function openTab(id) {
+  $$('section').forEach(s => s.classList.toggle('on', s.id === id));
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+  if (id === 'nb') renderNb();
+  if (id === 'err') renderErrors();
+  if (id === 'quiz') { $('#quizHome').style.display='block'; $('#quizPlay').style.display='none'; $('#speedRecord').textContent = S.speedRecord; }
+  if (id === 'notes') renderNotes();
+  if (id === 'stats') renderStats();
+}
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) openTab(b.dataset.t); };
+
+// Goal ring
+function updateGoalRing() {
+  ensureToday();
+  const wPct = Math.min(1, S.todayWords / (S.wordGoal || 10));
+  const offset = 201 - (201 * wPct);
+  const ring = $('#goalRing');
+  if (ring) ring.style.strokeDashoffset = offset;
+  if ($('#goalText')) $('#goalText').textContent = `${S.todayWords} / ${S.wordGoal} Kelime`;
+  if ($('#goalSub')) $('#goalSub').textContent = `Pomodoro: ${S.todayPomos}/${S.pomoGoal} · 🔥 ${S.streak} Gün`;
+}
+
+// Dictionary & Packs
+function renderPacks() {
+  $('#packGrid').innerHTML = PACKS.map(p => `
+    <div class="card" style="margin:0;background:var(--card2)">
+      <b>${esc(p.name)}</b><br>
+      <small style="color:var(--mut)">${esc(p.desc)}</small><br>
+      <button class="btn sm" style="margin-top:8px" onclick="addPack('${p.id}')">+ ${p.words.length} Kelime Ekle</button>
+    </div>
+  `).join('');
+}
+window.addPack = id => {
+  const p = PACKS.find(x => x.id === id);
+  if (!p) return;
+  let added = 0;
+  p.words.forEach(w => {
+    if (!S.words.some(x => x.w.toLowerCase() === w.w.toLowerCase())) {
+      S.words.unshift({...w});
+      added++;
+    }
+  });
+  if (added) addXP(added * 2, {words: added});
+  toast(added ? `${added} yeni kelime eklendi!` : 'Bu paketteki kelimeler zaten defterde.');
+};
+function doDictSearch() {
+  const q = $('#dictSearch').value.trim().toLowerCase();
+  if (!q) return;
+  const all = [...S.words, ...PACKS.flatMap(p => p.words)];
+  const hits = all.filter(x => x.w.toLowerCase().includes(q) || x.s.toLowerCase().includes(q));
+  const unique = [...new Map(hits.map(x => [x.w.toLowerCase(), x])).values()].slice(0, 8);
+  $('#dictResult').innerHTML = unique.length ? unique.map(x => `
+    <div class="nbi">
+      <div><b>${esc(x.w)}</b> — ${esc(x.s)} <small style="color:var(--mut)">(${esc(x.l)})</small>
+      ${x.e ? `<br><small style="color:var(--mut)">${esc(x.e)}</small>` : ''}</div>
+      <button class="ib" onclick="speakText('${esc(x.w)}','${esc(x.l)}')">🔊</button>
+    </div>
+  `).join('') : '<p style="color:var(--mut)">Sonuç bulunamadı. "Defter" sekmesinden ekleyebilirsin.</p>';
+}
+$('#btnDictGo').onclick = doDictSearch;
+$('#dictSearch').oninput = doDictSearch;
+
+function speakText(txt, lang) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = /alm/i.test(lang) ? 'de-DE' : 'en-US';
+  speechSynthesis.speak(u);
+}
+
+// Notebook
+function renderNb() {
+  const q = ($('#nbFilter')?.value || '').toLowerCase();
+  const list = S.words.filter(x => (x.w + ' ' + x.s).toLowerCase().includes(q));
+  $('#nbCount').textContent = S.words.length;
+  $('#nbList').innerHTML = list.length ? list.map((x,i) => `
+    <div class="nbi">
+      <div>
+        <b style="font-size:17px">${esc(x.w)}</b> — ${esc(x.s)} <small style="color:var(--mut)">(${esc(x.l)})</small>
+        ${x.e ? `<br><small style="color:var(--mut)">Örnek: ${esc(x.e)}</small>` : ''}
+      </div>
+      <div class="f no-print">
+        <button class="ib" onclick="speakText('${esc(x.w)}','${esc(x.l)}')">🔊</button>
+        <button class="ib" onclick="delWord('${esc(x.w)}')">✕</button>
+      </div>
+    </div>
+  `).join('') : '<p style="color:var(--mut)">Henüz kelime yok.</p>';
+}
+window.delWord = w => { S.words = S.words.filter(x => x.w !== w); save(); renderNb(); };
+$('#nbFilter').oninput = renderNb;
+$('#nbForm').onsubmit = e => {
+  e.preventDefault();
+  const w = $('#nw').value.trim(), s = $('#ns').value.trim(), l = $('#nl').value.trim() || 'İngilizce', ex = $('#ne').value.trim();
+  if (!w || !s) return;
+  S.words.unshift({w, s, l, e: ex});
+  addXP(5, {words: 1});
+  $('#nw').value = $('#ns').value = $('#ne').value = '';
+  renderNb();
+  toast('Kelime eklendi (+5 XP)');
+};
+
+// Bulk import
+function parseBulk(text) {
+  let added = 0;
+  text.split(/\r?\n/).forEach(line => {
+    const parts = line.split(/\s*[-;,]\s*/);
+    if (parts.length >= 2 && parts[0].trim() && parts[1].trim()) {
+      const w = parts[0].trim(), s = parts[1].trim();
+      if (!S.words.some(x => x.w.toLowerCase() === w.toLowerCase())) {
+        S.words.unshift({w, s, l: 'İngilizce', e: parts[2] ? parts[2].trim() : ''});
+        added++;
+      }
+    }
+  });
+  if (added) { addXP(added * 2, {words: added}); renderNb(); toast(`${added} kelime içe aktarıldı!`); }
+  else toast('Eklenecek yeni kelime bulunamadı.');
+}
+$('#btnBulkAdd').onclick = () => { parseBulk($('#bulkInput').value); $('#bulkInput').value = ''; };
+$('#csvFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  parseBulk(await f.text()); e.target.value = '';
+};
+
+// Error Notebook
+function renderErrors() {
+  $('#errCount').textContent = S.errors.length;
+  $('#errList').innerHTML = S.errors.length ? S.errors.map(x => `
+    <div class="nbi">
+      <div><b>${esc(x.w)}</b> — ${esc(x.s)} <small style="color:var(--mut)">(${esc(x.l)})</small></div>
+      <button class="btn ok sm" onclick="removeError('${esc(x.w)}')">✓ Öğrendim</button>
+    </div>
+  `).join('') : '<p style="color:var(--mut)">Harika! Hata defterin şu an boş.</p>';
+}
+window.removeError = w => { S.errors = S.errors.filter(x => x.w !== w); save(); renderErrors(); };
+$('#btnClearErr').onclick = () => { S.errors = []; save(); renderErrors(); toast('Hata defteri temizlendi.'); };
+$('#btnRetryErr').onclick = () => {
+  if (!S.errors.length) return toast('Hata defterinde kelime yok.');
+  openTab('quiz'); startQuiz('errors');
+};
+
+// Quiz Engine (Meaning, 60s Speed, Cloze, Errors)
+let Q = [], qi = 0, qScore = 0, qMode = '', qTimer = null, qLeft = 60, qWrong = 0;
+function shuffle(a) { return [...a].sort(() => Math.random() - .5); }
+window.startQuiz = mode => {
+  clearInterval(qTimer);
+  qMode = mode; qScore = 0; qWrong = 0; qi = 0;
+  let pool = mode === 'errors' ? [...S.errors] : [...S.words];
+  if (mode === 'cloze') pool = pool.filter(x => x.e && x.e.toLowerCase().includes(x.w.toLowerCase()));
+  if (pool.length < 2) {
+    toast(mode === 'cloze' ? 'Cümle tamamlama için örnek cümleli en az 2 kelime gerekli.' : 'Sınav için en az 2 kelime gerekli.');
+    return;
+  }
+  Q = shuffle(pool);
+  $('#quizHome').style.display = 'none';
+  $('#quizPlay').style.display = 'block';
+  if (mode === 'speed') {
+    qLeft = 60;
+    qTimer = setInterval(() => {
+      qLeft--;
+      const el = $('#qClock'); if (el) el.textContent = qLeft + ' sn';
+      if (qLeft <= 0) finishQuiz();
+    }, 1000);
+  }
+  renderQuestion();
+};
+function renderQuestion() {
+  if (qi >= Q.length) {
+    if (qMode === 'speed' && qLeft > 0) { Q = shuffle(S.words); qi = 0; }
+    else return finishQuiz();
+  }
+  const it = Q[qi];
+  const all = [...new Map([...S.words, ...PACKS.flatMap(p => p.words)].map(x => [x.w, x])).values()];
+  const distractors = shuffle(all.filter(x => x.w !== it.w && x.s !== it.s)).slice(0, 3);
+  const opts = shuffle([it, ...distractors]);
+  let prompt = `“${esc(it.w)}” kelimesinin Türkçesi nedir?`;
+  let showWord = false;
+  if (qMode === 'cloze') {
+    const blanked = it.e.replace(new RegExp(it.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'), 'i'), '_____');
+    prompt = `Boşluğu doldur: <br><em>“${esc(blanked)}”</em> <small style="color:var(--mut)">(${esc(it.s)})</small>`;
+    showWord = true;
+  }
+  $('#quizPlay').innerHTML = `
+    <div class="row">
+      <b>${qMode === 'speed' ? '⚡ Hızlı Test' : `Soru ${qi+1} / ${Q.length}`}</b>
+      <span>${qMode === 'speed' ? `<b id="qClock" style="color:var(--y)">${qLeft} sn</b> · ` : ''}Doğru: ${qScore}</span>
+    </div>
+    <p style="font-size:20px;margin:16px 0">${prompt}</p>
+    <div class="opts">${opts.map((o,i) => `<button class="opt" data-ok="${o.w===it.w}">${esc(showWord ? o.w : o.s)}</button>`).join('')}</div>
+    <div id="qFb" style="min-height:24px;font-weight:700"></div>
+    <button class="btn o sm" onclick="finishQuiz()">Testi Bitir</button>
+  `;
+  let locked = false;
+  $$('#quizPlay .opt').forEach(b => b.onclick = () => {
+    if (locked) return; locked = true;
+    const isOk = b.dataset.ok === 'true';
+    $$('#quizPlay .opt').forEach(x => { if (x.dataset.ok === 'true') x.classList.add('ok'); });
+    if (isOk) {
+      qScore++;
+      addXP(10);
+      $('#qFb').textContent = 'Doğru! +10 XP';
+      if (qMode === 'errors') S.errors = S.errors.filter(x => x.w !== it.w);
+    } else {
+      qWrong++;
+      b.classList.add('no');
+      $('#qFb').textContent = 'Yanlış! Hata defterine eklendi.';
+      if (!S.errors.some(x => x.w === it.w)) S.errors.unshift(it);
+    }
+    save();
+    setTimeout(() => { qi++; renderQuestion(); }, qMode === 'speed' ? 400 : 750);
+  });
+}
+window.finishQuiz = () => {
+  clearInterval(qTimer);
+  addXP(0, {tests: 1});
+  if (qMode === 'speed' && qScore > S.speedRecord) S.speedRecord = qScore;
+  if (qScore >= 3 && qWrong === 0) S.perfectQuiz = true;
+  save();
+  $('#quizPlay').innerHTML = `
+    <div style="text-align:center">
+      <div style="font-size:48px">${qWrong === 0 && qScore > 0 ? '🏆' : '📘'}</div>
+      <h3>Sonuç: ${qScore} Doğru, ${qWrong} Yanlış</h3>
+      ${qMode === 'speed' ? `<p>60 sn Rekorun: <b>${S.speedRecord}</b> doğru</p>` : ''}
+      <div class="f" style="justify-content:center">
+        <button class="btn" onclick="openTab('quiz')">Yeni Test</button>
+        <button class="btn o" onclick="openTab('err')">Hata Defterini Gör</button>
+      </div>
+    </div>
+  `;
+};
+
+// Notes with Pin & Tags
+let activeNoteTag = 'all';
+const TAG_NAMES = {sinav:'Sınavlık', ozet:'Özet', odev:'Ödev', genel:'Genel'};
+function renderNotes() {
+  const sorted = [...S.notes].sort((a,b) => (b.pinned?1:0) - (a.pinned?1:0));
+  const filtered = sorted.filter(n => activeNoteTag === 'all' || n.tag === activeNoteTag);
+  $('#notesList').innerHTML = filtered.length ? filtered.map(n => `
+    <div class="card">
+      <div class="row">
+        <div>
+          ${n.pinned ? '📌 ' : ''}<b>${esc(n.title)}</b>
+          <span class="tag ${n.tag}">${TAG_NAMES[n.tag] || 'Genel'}</span>
+        </div>
+        <div class="f no-print">
+          <button class="ib" onclick="togglePin(${n.id})" title="Sabitle">${n.pinned ? '📌' : '📍'}</button>
+          <button class="ib" onclick="delNote(${n.id})" title="Sil">✕</button>
+        </div>
+      </div>
+      <p style="white-space:pre-wrap;margin:10px 0 0">${esc(n.body)}</p>
+    </div>
+  `).join('') : '<div class="card"><p style="color:var(--mut)">Bu etikette not yok.</p></div>';
+}
+window.togglePin = id => { const n = S.notes.find(x => x.id === id); if (n) n.pinned = !n.pinned; save(); renderNotes(); };
+window.delNote = id => { S.notes = S.notes.filter(x => x.id !== id); save(); renderNotes(); };
+$('#noteForm').onsubmit = e => {
+  e.preventDefault();
+  S.notes.unshift({id: Date.now(), title: $('#noteTitle').value.trim(), body: $('#noteBody').value.trim(), tag: $('#noteTag').value, pinned: false, date: todayStr()});
+  $('#noteTitle').value = $('#noteBody').value = '';
+  addXP(5); renderNotes(); toast('Not kaydedildi.');
+};
+$('#noteFilters').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  activeNoteTag = b.dataset.tag;
+  $$('#noteFilters .chip').forEach(c => c.classList.toggle('on', c === b));
+  renderNotes();
+};
+
+// Print A4
+window.printSection = id => {
+  $$('section').forEach(s => s.classList.remove('print-target'));
+  $('#' + id).classList.add('print-target');
+  window.print();
+};
+
+// Pomodoro + Web Audio Ambient Sounds
+let pomoSec = 25 * 60, pomoInt = null, activeSound = 'none';
+let audioCtx = null, noiseNode = null;
+function startNoise(type) {
+  stopNoise();
+  if (type === 'none') return;
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const bufSize = 2 * audioCtx.sampleRate;
+  const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+  const out = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < bufSize; i++) {
+    const white = Math.random() * 2 - 1;
+    if (type === 'rain') { out[i] = (last + 0.04 * white) / 1.04; last = out[i]; out[i] *= 2.5; }
+    else if (type === 'library') { out[i] = (last + 0.015 * white) / 1.015; last = out[i]; out[i] *= 1.8; }
+    else { out[i] = white * 0.15; }
+  }
+  noiseNode = audioCtx.createBufferSource();
+  noiseNode.buffer = buf; noiseNode.loop = true;
+  const gain = audioCtx.createGain(); gain.gain.value = 0.25;
+  noiseNode.connect(gain); gain.connect(audioCtx.destination);
+  noiseNode.start();
+}
+function stopNoise() { if (noiseNode) { try { noiseNode.stop(); } catch {} noiseNode = null; } }
+function updatePomo() {
+  const m = Math.floor(pomoSec / 60), s = pomoSec % 60;
+  $('#pomoDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+window.setPomoMin = (m, btn) => {
+  clearInterval(pomoInt); pomoInt = null; pomoSec = m * 60; updatePomo();
+  btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  btn.classList.add('on');
+};
+$('#pomoStart').onclick = () => {
+  if (pomoInt) return;
+  if (activeSound !== 'none') startNoise(activeSound);
+  pomoInt = setInterval(() => {
+    pomoSec--; updatePomo();
+    if (pomoSec <= 0) {
+      clearInterval(pomoInt); pomoInt = null; stopNoise();
+      addXP(25, {pomos: 1});
+      toast('🎉 Pomodoro tamamlandı! +25 XP');
+      pomoSec = 25 * 60; updatePomo();
+    }
+  }, 1000);
+};
+$('#pomoPause').onclick = () => { clearInterval(pomoInt); pomoInt = null; stopNoise(); };
+$('#pomoReset').onclick = () => { clearInterval(pomoInt); pomoInt = null; stopNoise(); pomoSec = 25 * 60; updatePomo(); };
+$$('[data-sound]').forEach(b => b.onclick = () => {
+  activeSound = b.dataset.sound;
+  $$('[data-sound]').forEach(c => c.classList.toggle('on', c === b));
+  if (pomoInt) startNoise(activeSound);
+});
+
+// Stats, Weekly Chart & Badges
+let chartMetric = 'xp';
+function renderStats() {
+  ensureToday();
+  $('#cfgWordGoal').value = S.wordGoal;
+  $('#cfgPomoGoal').value = S.pomoGoal;
+  $('#statsSummary').textContent = `Toplam XP: ${S.xp} · 🔥 ${S.streak} Gün Seri · Kelime: ${S.words.length}`;
+  const days = [6,5,4,3,2,1,0].map(a => todayStr(a));
+  const vals = days.map(d => (S.daily[d] && S.daily[d][chartMetric]) || 0);
+  const max = Math.max(1, ...vals);
+  $('#weeklyChart').innerHTML = days.map((d,i) => `
+    <div class="bar-col">
+      <span class="bar-val">${vals[i]}</span>
+      <div class="bar-fill" style="height:${(vals[i]/max)*100}%"></div>
+      <span class="bar-lbl">${d.slice(5)}</span>
+    </div>
+  `).join('');
+  const badges = [
+    ['🌱 İlk 10 Kelime', S.words.length >= 10],
+    ['📚 İlk 50 Kelime', S.words.length >= 50],
+    ['🔥 7 Gün Seri', S.streak >= 7],
+    ['🏆 Hatasız Sınav', S.perfectQuiz],
+    ['⚡ Hız Canavarı (10+)', S.speedRecord >= 10],
+    ['⏱️ İlk Pomodoro', Object.values(S.daily).some(x => x.pomos >= 1)]
+  ];
+  $('#badgeGrid').innerHTML = badges.map(([t, ok]) => `
+    <div class="card" style="margin:0;background:var(--card2);border-color:${ok?'var(--y)':'var(--line)'};opacity:${ok?1:.55}">
+      <b>${ok ? '✅' : '🔒'} ${t}</b>
+    </div>
+  `).join('');
+}
+$('#btnSaveGoals').onclick = () => {
+  S.wordGoal = Math.max(1, +$('#cfgWordGoal').value || 10);
+  S.pomoGoal = Math.max(1, +$('#cfgPomoGoal').value || 1);
+  save(); renderStats(); toast('Hedefler güncellendi.');
+};
+$$('[data-metric]').forEach(b => b.onclick = () => {
+  chartMetric = b.dataset.metric;
+  $$('[data-metric]').forEach(c => c.classList.toggle('on', c === b));
+  renderStats();
+});
+
+// Share Code & JSON Sync
+$('#btnGenCode').onclick = () => {
+  const payload = JSON.stringify({w: S.words, n: S.notes});
+  const code = btoa(unescape(encodeURIComponent(payload)));
+  $('#syncCode').value = code;
+  toast('Paylaşım kodu üretildi!');
+};
+$('#btnCopyCode').onclick = () => {
+  if (!$('#syncCode').value) return;
+  navigator.clipboard?.writeText($('#syncCode').value);
+  toast('Kod kopyalandı.');
+};
+$('#btnImportCode').onclick = () => {
+  try {
+    const raw = decodeURIComponent(escape(atob($('#syncCode').value.trim())));
+    const data = JSON.parse(raw);
+    let wAdd = 0, nAdd = 0;
+    if (Array.isArray(data.w)) data.w.forEach(w => { if (w.w && !S.words.some(x => x.w === w.w)) { S.words.push(w); wAdd++; } });
+    if (Array.isArray(data.n)) data.n.forEach(n => { if (n.title && !S.notes.some(x => x.title === n.title)) { S.notes.push(n); nAdd++; } });
+    save(); toast(`${wAdd} kelime ve ${nAdd} not içe aktarıldı!`);
+  } catch { toast('Geçersiz paylaşım kodu.'); }
+};
+$('#btnExportJson').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type:'application/json'}));
+  a.download = 'OGRENIXL-yedek.json';
+  a.click();
+};
+
+// Keyboard Shortcuts
+$('#btnKbd').onclick = () => $('#kbdDialog').showModal();
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault(); openTab('dict'); $('#dictSearch').focus(); return;
+  }
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  const tabMap = {'1':'dict','2':'nb','3':'err','4':'quiz','5':'notes','6':'pomo','7':'stats','8':'sync'};
+  if (tabMap[e.key]) openTab(tabMap[e.key]);
+  else if (e.key.toLowerCase() === 'n') { openTab('nb'); $('#nw').focus(); }
+  else if (e.key === '?') $('#kbdDialog').showModal();
+});
+
+// PWA Install Prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+$('#btnInstall').onclick = async () => {
+  if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+  else toast('Tarayıcı menüsünden "Ana Ekrana Ekle" seçeneğini kullanabilirsin.');
+};
+
+// Init
+renderPacks();
+updateGoalRing();
+renderNb();
+</script>
+</body>
+</html>
